@@ -13,7 +13,7 @@ plugins {
 group = "io.github.sgtsilvio.gradle"
 
 metadata {
-    readableName = "Gradle Defaults Plugin"
+    readableName = "Defaults Gradle Plugin"
     description = "Gradle plugin that configures sensible defaults"
     license {
         apache2()
