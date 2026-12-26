@@ -13,6 +13,7 @@ plugins {
 group = "io.github.sgtsilvio.gradle"
 
 metadata {
+    moduleName = "$group.defaults"
     readableName = "Defaults Gradle Plugin"
     description = "Gradle plugin that configures sensible defaults"
     license {
@@ -31,6 +32,7 @@ metadata {
 
 kotlin {
     jvmToolchain(25)
+    compilerOptions.moduleName = metadata.moduleName
 }
 
 tasks.compileKotlin {
@@ -54,8 +56,8 @@ repositories {
 gradlePlugin {
     plugins {
         create("defaults") {
-            id = "$group.$name"
-            implementationClass = "$group.$name.DefaultsPlugin"
+            id = metadata.moduleName.get()
+            implementationClass = "${metadata.moduleName.get()}.DefaultsPlugin"
             tags = listOf("defaults", "normalization", "utf8")
             compatibility {
                 features {
